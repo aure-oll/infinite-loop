@@ -142,7 +142,12 @@ html[lang="ar"] .board th{letter-spacing:0;font-size:.8rem}
 .speed b{font-size:1rem;color:#fff}
 #pauseBtn{pointer-events:auto;position:absolute;top:calc(env(safe-area-inset-top,0px) + 70px);right:max(14px,env(safe-area-inset-right,0px));
   width:40px;height:40px;border-radius:12px;border:1px solid var(--line-hi);background:rgba(12,6,28,.7);font-weight:800;font-family:var(--mono);font-size:.85rem}
-.crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:1.5px solid rgba(255,255,255,.35);border-radius:50%}
+.crosshair{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border:2.5px solid rgba(255,255,255,.85);border-radius:50%;box-shadow:0 0 16px rgba(213,23,219,.9),inset 0 0 12px rgba(3,16,255,.6);transition:border-color .2s}
+.crosshair::before,.crosshair::after{content:"";position:absolute;background:#fff;box-shadow:0 0 6px #d517db}
+.crosshair::before{left:50%;top:-12px;bottom:-12px;width:2px;margin-left:-1px;-webkit-mask:linear-gradient(#000 10px,transparent 10px calc(100% - 10px),#000 calc(100% - 10px));mask:linear-gradient(#000 10px,transparent 10px calc(100% - 10px),#000 calc(100% - 10px))}
+.crosshair::after{top:50%;left:-12px;right:-12px;height:2px;margin-top:-1px;-webkit-mask:linear-gradient(90deg,#000 10px,transparent 10px calc(100% - 10px),#000 calc(100% - 10px));mask:linear-gradient(90deg,#000 10px,transparent 10px calc(100% - 10px),#000 calc(100% - 10px))}
+.crosshair i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #d517db}
+.crosshair.hurt{border-color:#ff3d7a}
 .popup{position:absolute;font-weight:800;font-size:1rem;color:#fff;text-shadow:0 0 10px var(--blue-soft);animation:pop .8s ease-out forwards;white-space:nowrap}
 .popup.life{color:var(--ok);text-shadow:0 0 10px var(--ok)}
 .popup.hit{color:var(--danger);text-shadow:0 0 12px var(--danger);font-size:1.15rem}
@@ -173,6 +178,7 @@ html[lang="ar"] .board th{letter-spacing:0;font-size:.8rem}
     <div class="hb r"><span class="l" data-i18n="time">TIME</span><span class="v" id="hTime">00:00.0</span><span class="s" id="hName"></span></div>
   </div>
   <button id="pauseBtn" aria-label="Pause">II</button>
+  <div class="crosshair"><i></i></div>
     <div class="hud-bottom">
     <div class="lives" id="hLives"></div>
     <div class="speed"><b id="hSpeed">0</b> m/s<br><span id="hLevel">level 0x1</span></div>
@@ -200,7 +206,7 @@ html[lang="ar"] .board th{letter-spacing:0;font-size:.8rem}
       </div>
       <h1 class="title">INFINITE<span class="grad">LOOP</span></h1>
       <div class="codeline"><span class="k">while</span> (lives &gt; <span class="n">0</span>) { <span class="f">fall</span>(); score++; }</div>
-      <p class="tagline" data-i18n="tagline">You fall forever down a tunnel of code. Steer the club core through the gaps. Three crashes and the process ends.</p>
+      <p class="tagline" data-i18n="tagline">You fall forever down a tunnel of code. Steer yourself through the gaps. Three crashes and the process ends.</p>
       <div class="field">
         <input id="username" maxlength="16" autocomplete="nickname" spellcheck="false" data-i18n-ph="user_ph" placeholder="Enter your username" aria-label="Username">
         <p class="err" id="nameErr" role="alert"></p>
@@ -286,11 +292,11 @@ document.querySelectorAll('.logo-src').forEach(i=>i.src=LOGO);
 
 /* ---------------- i18n ---------------- */
 const T={
-en:{brand2:"IT & DEV · GAME CHALLENGE",welcome:"First-person freefall",lang:"LANGUAGE",tagline:"You fall forever down a tunnel of code. Steer the club core through the gaps. Three crashes and the process ends.",
+en:{brand2:"IT & DEV · GAME CHALLENGE",welcome:"First-person freefall",lang:"LANGUAGE",tagline:"You fall forever down a tunnel of code. Steer yourself through the gaps. Three crashes and the process ends.",
 user_ph:"Enter your username",start:"START RUN →",top:"VIEW TOP 10",how:"HOW TO PLAY",full:"FULL SCREEN",f1:"3 lives",f2:"Endless depth",f3:"Top 10 ranking",
 note:"Scores are saved on this device.",err:"Enter a username of 2 to 16 characters.",
 h1:"Drag anywhere on the screen to steer with the virtual stick. On a keyboard, use the arrow keys or WASD.",
-h2:"Fly through the open gap in each firewall. Dodge the rotating beams and the NULL blocks.",
+h2:"Your body is as wide as the ring in the middle of the screen: fit the whole ring through each firewall gap. Deeper down the gaps rotate. Dodge the beams and the NULL blocks.",
 h3:"Collect 0 and 1 bits for +10 each. Clearing an obstacle gives +25. Grab lives++ to get a life back.",
 h4:"Each crash costs one life. The fall gets faster the deeper you go. Press P or Esc to pause.",
 close:"GOT IT",close_lb:"BACK",score:"SCORE",time:"TIME",depth:"METERS DEEP",hint:"Drag anywhere to steer",
@@ -299,11 +305,11 @@ best_new:"NEW PERSONAL BEST",best_prev:"Your best: ",again:"RUN AGAIN",menu:"MEN
 lb_title:"TOP 10",tab_dev:"This device",tab_club:"Club board",lb_empty:"No runs yet. Be the first one down the tunnel.",
 lb_loading:"Loading the club board…",lb_na:"The club board isn't available in this view. Scores on this device still count.",
 c_player:"Player",c_score:"Score",c_time:"Best time",hit:"EXCEPTION!",life:"lives++"},
-ar:{brand2:"تحدي اللعبة · IT & DEV",welcome:"سقوط حرّ بمنظور الشخص الأول",lang:"اللغة",tagline:"تسقط بلا نهاية داخل نفق من الشيفرة. وجّه شعار النادي عبر الفتحات. ثلاث اصطدامات وتنتهي العملية.",
+ar:{brand2:"تحدي اللعبة · IT & DEV",welcome:"سقوط حرّ بمنظور الشخص الأول",lang:"اللغة",tagline:"تسقط بلا نهاية داخل نفق من الشيفرة. وجّه نفسك عبر الفتحات. ثلاث اصطدامات وتنتهي العملية.",
 user_ph:"أدخل اسم المستخدم",start:"← ابدأ اللعب",top:"أفضل 10",how:"طريقة اللعب",full:"ملء الشاشة",f1:"3 فرص",f2:"عمق لا نهائي",f3:"ترتيب أفضل 10",
 note:"تُحفظ النتائج على هذا الجهاز.",err:"أدخل اسم مستخدم من 2 إلى 16 حرفًا.",
 h1:"اسحب في أي مكان على الشاشة للتوجيه بعصا التحكم. على لوحة المفاتيح استعمل الأسهم أو WASD.",
-h2:"مرّ عبر الفتحة في كل جدار حماية، وتفادَ العوارض الدوّارة وكتل NULL.",
+h2:"جسمك بعرض الدائرة التي في وسط الشاشة: أدخل الدائرة كلها في فتحة كل جدار حماية. كلما تعمّقت تبدأ الفتحات بالدوران. تفادَ العوارض وكتل NULL.",
 h3:"اجمع البتات 0 و1 لتحصل على 10+ لكل واحدة، وتجاوز العائق يمنحك 25+. التقط lives++ لاسترجاع فرصة.",
 h4:"كل اصطدام يكلّفك فرصة، والسرعة تزداد كلما تعمّقت. اضغط P أو Esc للإيقاف المؤقت.",
 close:"فهمت",close_lb:"رجوع",score:"النقاط",time:"الوقت",depth:"متر عمق",hint:"اسحب في أي مكان للتوجيه",
@@ -338,14 +344,14 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"h
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x000000);
-scene.fog=new THREE.Fog(0x000000,30,150);
+scene.fog=new THREE.Fog(0x000000,42,150);
 const camera=new THREE.PerspectiveCamera(75,1,0.1,320);
 scene.add(camera);
 function resize(){const w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
   camera.fov=w<h?88:75;camera.updateProjectionMatrix();}
 window.addEventListener("resize",resize);resize();
 
-const R=6, LIMIT=R-1.0, CORE_Z=-3.4, CORE_R=0.42, LEN=320;
+const R=6, LIMIT=R-1.0, CORE_Z=-0.3, CORE_R=0.58, LEN=320;
 const C={purple:0x6b0acb,magenta:0xd517db,blue:0x0310ff,white:0xffffff};
 
 function cvs(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c;}
@@ -409,10 +415,10 @@ const texWall=wallTexture("#2a0560","#12022e","#e9c8ff");
 const texNull=wallTexture("#020a6e","#050233","#b9c6ff");
 const texBeam=(function(){const c=cvs(256,32),g=c.getContext("2d");const gr=g.createLinearGradient(0,0,256,0);gr.addColorStop(0,"#6b0acb");gr.addColorStop(.5,"#d517db");gr.addColorStop(1,"#6b0acb");g.fillStyle=gr;g.fillRect(0,0,256,32);g.fillStyle="rgba(255,255,255,.9)";g.font="bold 20px monospace";g.textBaseline="middle";let s="";for(let i=0;i<24;i++)s+=Math.random()<.5?"0":"1";g.fillText(s,6,17);const tx=new THREE.CanvasTexture(c);return tx;})();
 
-const matWall=new THREE.MeshBasicMaterial({map:texWall,side:THREE.DoubleSide,transparent:true,opacity:.93});
-const matNull=new THREE.MeshBasicMaterial({map:texNull,side:THREE.DoubleSide,transparent:true,opacity:.93});
+const matWall=new THREE.MeshBasicMaterial({map:texWall,side:THREE.DoubleSide,transparent:true,opacity:.97});
+const matNull=new THREE.MeshBasicMaterial({map:texNull,side:THREE.DoubleSide,transparent:true,opacity:.97});
 const matBeam=new THREE.MeshBasicMaterial({map:texBeam});
-const matRimBlue=new THREE.MeshBasicMaterial({color:0x3b5bff,transparent:true,blending:THREE.AdditiveBlending});
+const matRimBlue=new THREE.MeshBasicMaterial({color:0x6a88ff,transparent:true,blending:THREE.AdditiveBlending});
 const matRimMag=new THREE.MeshBasicMaterial({color:C.magenta,transparent:true,blending:THREE.AdditiveBlending});
 
 /* label sprites */
@@ -430,13 +436,14 @@ const nullLabel=textSprite("NULL",{w:256,h:128,size:72,color:"#dfe4ff",glow:"#03
 
 /* the club core (logo) held in front of the camera */
 const logoTex=new THREE.TextureLoader().load(LOGO);
+const logoSpriteMat=new THREE.SpriteMaterial({map:logoTex,transparent:true,depthWrite:false});
 const core=new THREE.Group();
 const coreGlow=(function(){const c=cvs(128,128),g=c.getContext("2d");const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(213,23,219,.75)");gr.addColorStop(.5,"rgba(107,10,203,.25)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);
   return new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));})();
 coreGlow.scale.set(2.2,2.2,1);core.add(coreGlow);
 const logoMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.906),new THREE.MeshBasicMaterial({map:logoTex,transparent:true,depthWrite:false,fog:false}));
 core.add(logoMesh);
-core.position.set(0,0,CORE_Z);camera.add(core);
+/* first person: the player is the camera, nothing of the player is drawn */
 
 /* ---------------- game state ---------------- */
 let state="menu"; // menu | play | paused | dying | over
@@ -457,20 +464,20 @@ function spawnObstacle(at,d){
   const r=Math.random();let o;
   const pHole=lerp(.75,.4,d), pBeam=lerp(.15,.32,d);
   if(r<pHole){
-    const hr=lerp(2.35,1.4,d)*rand(.95,1.08);
+    const hr=lerp(2.2,1.45,d)*rand(.95,1.06);
     const ang=rand(0,Math.PI*2), rad=rand(0,LIMIT-hr*0.55);
     const hx=Math.cos(ang)*rad, hy=Math.sin(ang)*rad;
     const shape=new THREE.Shape();shape.absarc(0,0,R+0.3,0,Math.PI*2,false);
     const hole=new THREE.Path();hole.absarc(hx,hy,hr,0,Math.PI*2,true);shape.holes.push(hole);
     const g=new THREE.Group();
     g.add(new THREE.Mesh(new THREE.ShapeGeometry(shape,48),matWall));
-    const rim=new THREE.Mesh(new THREE.TorusGeometry(hr,0.08,8,56),matRimBlue);rim.position.set(hx,hy,0.05);g.add(rim);
-    o={type:"hole",mesh:g,at,hx,hy,hr,safe:{x:hx,y:hy}};
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(hr,0.15,8,56),matRimBlue);rim.position.set(hx,hy,0.05);g.add(rim);
+    o={type:"hole",mesh:g,at,hx,hy,hr,a:0,w:d>0.15&&Math.random()<0.75?(Math.random()<.5?-1:1)*lerp(.25,1.0,d)*rand(.6,1):0,safe:{x:hx,y:hy}};
   }else if(r<pHole+pBeam){
     const n=d>0.35&&Math.random()<0.55?2:1;
     const g=new THREE.Group();
     for(let i=0;i<n;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(2*R+0.6,0.85,0.5),matBeam);b.rotation.z=i*Math.PI/n;g.add(b);}
-    const hub=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.12,8,32),matRimMag);hub.position.z=0.3;g.add(hub);
+    const hub=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.12,8,32),matRimMag);hub.position.z=0.3;g.add(hub);const hl=new THREE.Sprite(logoSpriteMat);hl.scale.set(1.3,1.18,1);hl.position.z=0.35;g.add(hl);
     const a0=rand(0,Math.PI);
     o={type:"beam",mesh:g,at,n,a:a0,w:(Math.random()<.5?-1:1)*lerp(.35,1.3,d)*rand(.7,1.1),half:0.425};
     o.safe={x:Math.cos(a0+Math.PI/(2*n))*3.2,y:Math.sin(a0+Math.PI/(2*n))*3.2};
@@ -512,7 +519,7 @@ window.addEventListener("keydown",e=>{
 });
 window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;});
 let joy={active:false,id:null,ox:0,oy:0,x:0,y:0};
-const stick=$("#stick"),knob=$("#knob");
+const stick=$("#stick"),knob=$("#knob"),reticle=document.querySelector(".crosshair");
 canvas.addEventListener("pointerdown",e=>{
   if(state!=="play")return;
   joy.active=true;joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;joy.x=0;joy.y=0;
@@ -664,9 +671,9 @@ function frame(now){
   const playing=state==="play"||state==="dying";
   if(playing){
     elapsed+=state==="play"?dt:0;
-    const d=Math.min(1,elapsed/150);
+    const d=Math.min(1,elapsed/110);
     slow=Math.min(1,slow+dt*0.5);
-    const base=Math.min(64,20+elapsed*0.32);
+    const base=Math.min(72,22+elapsed*0.45);
     speed=base*slow*(state==="dying"?Math.max(0,dieT):1);
     dist+=speed*dt;
     // input
@@ -674,33 +681,33 @@ function frame(now){
     let iy=(keys["arrowup"]||keys["w"]?1:0)-(keys["arrowdown"]||keys["s"]?1:0)+joy.y;
     const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
     if(document.documentElement.dir==="rtl"){/* steering stays physical, no mirroring */}
-    const MAXV=lerp(8,10.5,d), k=1-Math.exp(-14*dt);
+    const MAXV=lerp(8.5,11,d), k=1-Math.exp(-5.5*dt);
     vx+=(ix*MAXV-vx)*k;vy+=(iy*MAXV-vy)*k;
     px+=vx*dt;py+=vy*dt;
     const pr=Math.hypot(px,py);if(pr>LIMIT){px=px/pr*LIMIT;py=py/pr*LIMIT;}
     // spawn ahead
     while(nextAt<dist+150&&state==="play"){
       const o=spawnObstacle(nextAt,d);
-      spawnPickups(nextAt-lerp(34,17,d)+6,nextAt-4,prevSafe,o.safe);
-      prevSafe=o.safe;nextAt+=lerp(36,17,d)*rand(.9,1.15);
+      spawnPickups(nextAt-lerp(30,14,d)+5,nextAt-4,prevSafe,o.safe);
+      prevSafe=o.safe;nextAt+=lerp(32,14,d)*rand(.9,1.12);
     }
     if(inv>0)inv-=dt;
     // update objects
     for(let i=objs.length-1;i>=0;i--){
       const o=objs[i];const z=dist-o.at;
       o.mesh.position.z=z;
-      if(o.type==="beam"||o.type==="null"){o.a+=o.w*dt;o.mesh.rotation.z=o.a;}
+      if(o.type==="beam"||o.type==="null"||o.type==="hole"){o.a+=o.w*dt;o.mesh.rotation.z=o.a;}
       if(!o.done&&z>=CORE_Z&&state==="play"){
         o.done=true;
         if(o.type==="bit"||o.type==="life"){
-          if(Math.hypot(px-o.x,py-o.y)<0.95){
+          if(Math.hypot(px-o.x,py-o.y)<1.1){
             scene.remove(o.mesh);
             if(o.type==="bit"){bits++;popup("+10");}
             else{if(lives<3){lives++;drawLives();}popup(t("life"),"life");}
           }
         }else{
           let col=false;
-          if(o.type==="hole"){col=Math.hypot(px-o.hx,py-o.hy)>o.hr-CORE_R;}
+          if(o.type==="hole"){const ca=Math.cos(o.a),sa=Math.sin(o.a);col=Math.hypot(px-(o.hx*ca-o.hy*sa),py-(o.hx*sa+o.hy*ca))>o.hr-CORE_R;}
           else if(o.type==="beam"){for(let j=0;j<o.n;j++){const a=o.a+j*Math.PI/o.n;if(Math.abs(px*Math.sin(a)-py*Math.cos(a))<o.half+CORE_R){col=true;break;}}}
           else if(o.type==="null"){const r=Math.hypot(px,py);if(r<CORE_R)col=true;else{const diff=Math.abs(angWrap(Math.atan2(py,px)-o.a));col=diff<o.span/2+Math.asin(Math.min(1,CORE_R/r));}}
           if(col&&inv<=0)hit();else if(!col){bonus+=25;}
@@ -719,7 +726,7 @@ function frame(now){
     // core feel
     logoMesh.rotation.z+=dt*(1.2+speed*0.02);
     core.rotation.x=vy*0.03;core.rotation.y=-vx*0.03;
-    logoMesh.visible=!(inv>0&&Math.floor(inv*12)%2===0&&lives<3);
+    reticle.classList.toggle("hurt",inv>0&&lives<3);
     if(shake>0)shake-=dt;
     const sh=shake>0?shake*0.6:0;
     camera.position.set(px+rand(-sh,sh),py+rand(-sh,sh),0);
